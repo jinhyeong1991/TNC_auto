@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TNC 자동상품등록</title>
+  <link rel="stylesheet" href="panel.css">
+</head>
+<body>
+  <header>
+    <h1>TNC 자동상품등록 <small id="ver"></small></h1>
+  </header>
+
+  <section id="bpSec">
+    <h2>★ 보람상조피플 전용 등록 (1·2·3구좌)</h2>
+    <p class="help"><b>A. 사이트에서 받기</b> — <a href="https://borampp.ubus.co.kr/index.do?menu_seq=000001" target="_blank">보람상조피플 사이트</a>의 구좌별 상품을 읽어
+    <b>구좌\모델명\대표썸네일_01_600.jpg</b>(600×600 · 오른쪽 위 보람상조피플 로고 · 배지 자동 지움) · <b>원본\대표썸네일_원본</b> · <b>상세페이지_NN</b> 과
+    <b>보람상조피플_N구좌_등록리스트.xlsx</b> 3개를 저장 폴더에 바로 만듭니다 (다운로드 창 없음). 관리자 탭에서 누르면 이미 등록된 상품도 표시.</p>
+    <div class="row">
+      <label><input type="checkbox" id="bpG1" checked> 1구좌</label>
+      <label><input type="checkbox" id="bpG2" checked> 2구좌</label>
+      <label><input type="checkbox" id="bpG3" checked> 3구좌</label>
+      <label><input type="checkbox" id="bpOnlyNew"> 신규만 이미지 받기</label>
+    </div>
+    <div class="row">
+      <button id="bpRoot" class="sub">저장 폴더</button>
+      <span id="bpRootName" class="muted">아직 고르지 않음 (예: D:\12월\이미지\20261202\보람상조)</span>
+    </div>
+    <div class="row">
+      <button id="bpRead" class="sub">1. 사이트 읽기</button>
+      <button id="bpSave">2. 이미지·로고·엑셀 저장</button>
+      <span id="bpReadInfo" class="muted"></span>
+    </div>
+    <p class="help"><b>B. 등록</b> — 관리자 <b>상품목록(goods.php)</b> 탭에서. 엑셀(1·2·3구좌 여러 개 한 번에) + 이미지 폴더(안에 1구좌·2구좌·3구좌) →
+    상품명 <b>[보람상조피플] 상품명 (N구좌 / 올인원598)</b> · 브랜드 보람상조 · 상조 &gt; 보람상조피플598 · 필터 *가전결합*, *N구좌* ·
+    강조문구 <b style="color:blue">1구좌 파랑</b> / <b style="color:red">2구좌 빨강</b> / <b style="color:green">3구좌 초록</b> · <b>네이버쇼핑 연동 숨김</b> · 검색키워드(원본 상품코드) ·
+    렌탈사 보람상조피플(1065) 의무 200회차 / 계약 S598 N형 / 렌탈료 / 제휴카드 25,000 · 추가안내정보(구좌별 총 납입금). 원본 상품코드나 같은 모델이 이미 같은 구좌에 있으면 건너뜁니다.</p>
+    <div class="row">
+      <button id="bpXlPick" class="sub">등록리스트 엑셀</button>
+      <span id="bpXlName" class="muted">없음</span>
+    </div>
+    <input type="file" id="bpXlFile" accept=".xlsx,.xls" multiple hidden>
+    <div class="row">
+      <button id="bpDirPick" class="sub">이미지 폴더</button>
+      <span id="bpDirName" class="muted">아직 고르지 않음</span>
+    </div>
+    <input type="file" id="bpDirFile" webkitdirectory multiple hidden>
+    <div class="row">
+      <label>진열상태 <select id="bpOpen"><option value="n" selected>숨김</option><option value="y">진열</option></select></label>
+    </div>
+    <div class="row">
+      <button id="bpPrev" class="sub">1. 미리보기 (읽기만)</button>
+      <button id="bpTest">2. 1건만 시험 등록</button>
+      <button id="bpAll">3. 체크한 것 전체 등록</button>
+      <button id="bpStop" class="sub">중지</button>
+    </div>
+    <div id="bpPlan"></div>
+  </section>
+
+  <section id="tvSec">
+    <h2>★ LG전자 신규 등록 (TV·가전 · 엑셀 · 숨김)</h2>
+    <p class="help">관리자 <b>상품목록(goods.php)</b> 화면을 띄운 탭에서 씁니다. 엑셀의 모델마다 새 상품을 <b>숨김</b>으로 만들고, 렌탈사 <b>LG전자구독</b> 줄을 관리주기마다(12개월방문 / 프리미엄 · 12개월방문 / 라이트 플러스 · 셀프관리 / 스탠드 …) <b>한 상품코드 안에</b> 등록합니다. 추가안내정보(총 케어솔루션 요금 · 약정 / 방문주기 · 서비스타입 기준)는 줄마다 자동.</p>
+    <div class="row">
+      <button id="tvXlPick" class="sub">LG 엑셀</button>
+      <span id="tvXlName" class="muted">없음</span>
+    </div>
+    <input type="file" id="tvXlFile" accept=".xlsx,.xls,.xlsm" hidden>
+    <div class="row">
+      <button id="tvDirPick" class="sub">이미지 폴더</button>
+      <span id="tvDirName" class="muted">아직 고르지 않음</span>
+    </div>
+    <input type="file" id="tvDirFile" webkitdirectory multiple hidden>
+    <p class="help">가전 엑셀 예) <b>D:\12월\이미지\20261201\LG전자_신규등록\LG전자_신규등록_등록리스트.xlsx</b> (한 줄 = 렌탈사 줄: 상품명 · 모델명 · 엑셀 모델명 · 템플릿 코드 · 방문주기 · 서비스타입 · 관리유형 · 관리주기 · 36/48/60/72개월) — 분류·필터는 템플릿 코드 상품에서 복사(월렌탈료 구간만 새로)<br>
+    TV 엑셀 예) <b>LG전자구독_TV_신규제품_2026-11-18.xlsx</b> (등록할 모델명 · 설치타입 · 제품모델명 · 36/48/60/72개월)<br>
+    폴더 예) <b>D:\12월\이미지\20261201\LG전자_신규등록</b> → 모델명 폴더의 <b>대표썸네일_01~05_600.jpg</b>(01 = 대표 썸네일, 02~05 = 상세이미지 #1~#4), <b>상세페이지_NN.jpg/gif</b></p>
+    <div class="row">
+      <button id="tvPrev" class="sub">1. 미리보기 (읽기만)</button>
+      <button id="tvTest">2. 1건만 시험 등록</button>
+      <button id="tvAll">3. 체크한 것 전체 등록</button>
+      <button id="tvStop" class="sub">중지</button>
+    </div>
+    <div id="tvPlan"></div>
+    <p class="help">넣는 것: 상품명(엑셀 값, 없으면 TV 규칙 "LG전자 구독 시리즈 N인치(Ncm) TV" — 표에서 고칠 수 있음) · 모델명 · 브랜드 LG전자 · 분류(가전: 템플릿 상품 그대로 / TV: TV&amp;디지털 &gt; TV · 단독몰 생활가전 &gt; TV) · 필터(월렌탈료 = 가장 싼 72개월 기준) · 검색키워드(엑셀 모델명 .AKOR 있는 것·없는 것) · 대표썸네일 · 상세이미지 #1~#4 · 상품설명(상세페이지).
+    렌탈료: 관리주기 줄마다 의무/계약 36·48·60·72 · 관리유형(방문/셀프) · 금액(제휴카드)=렌탈료−제휴카드 · 추가안내정보 "총 케어솔루션 요금 N원 (6년약정 / 12개월 방문관리 · 프리미엄 기준)" + LG 고지문. 같은 모델명이 이미 있으면 건너뜁니다. 나머지 스펙은 등록 뒤 <b>★ 스펙·필터 AI 일괄 채우기</b>로.</p>
+  </section>
+
+  <section id="ckSec">
+    <h2>★ 숨김 상품 채우기 (쿠쿠)</h2>
+    <p class="help">관리자 <b>상품목록(goods.php)</b>에서 채울 상품을 <b>체크</b>해 두고 씁니다 (예: 진열상태 숨김 + 모델명 CRM- 검색). 체크한 상품의 <b>모델명</b>으로 엑셀·이미지 폴더에서 값을 찾아 넣습니다.</p>
+    <div class="row">
+      <button id="ckXlPick" class="sub">쿠쿠 정책 엑셀</button>
+      <span id="ckXlName" class="muted">없음</span>
+    </div>
+    <input type="file" id="ckXlFile" accept=".xlsx,.xls,.xlsm,.csv" hidden>
+    <p class="help">예) <b>쿠쿠_신규제품_2026-11-18.xlsx</b> — 머리글에 <b>모델명 · 방문주기 · 의무 · 렌탈가 · 프로모션</b>. 방문주기 "없음" = 셀프관리, 토퍼·커버 교체 줄은 뺍니다.</p>
+    <div class="row">
+      <button id="ckDirPick" class="sub">이미지 폴더</button>
+      <span id="ckDirName" class="muted">아직 고르지 않음</span>
+    </div>
+    <input type="file" id="ckDirFile" webkitdirectory multiple hidden>
+    <p class="help">예) <b>D:\11월\이미지\202611183</b> — 모델명 폴더 안 <b>대표썸네일_1~6</b>(…_600.png 우선) → 썸네일 · 상세이미지 #1~#5, <b>상세페이지_…</b> → 상품설명.</p>
+    <div class="opts">
+      <label><input type="checkbox" id="ckDoName" checked> 상품명 — 쿠쿠 + 시리즈 이름 + 사이즈 [경도] (아래 표, 미리보기에서 한 줄씩 고칠 수 있음)</label>
+      <label><input type="checkbox" id="ckDoCate" checked> 쿠쿠 단독몰 분류(사이즈) · 필터(쿠쿠전자/사이즈, 월렌탈료 구간)</label>
+      <label><input type="checkbox" id="ckDoSpec" checked> 스펙 — 크기(사이즈별) · 모델명, 빈 칸은 같은 시리즈 값으로</label>
+      <label><input type="checkbox" id="ckDoImg" checked> 대표썸네일 · 상세이미지 #1~#5</label>
+      <label style="padding-left:18px"><input type="checkbox" id="ckDelOld" checked> 폴더에 없는 칸의 이전 이미지는 지우기</label>
+      <label><input type="checkbox" id="ckDoDesc" checked> 상품설명 = 상세페이지 (10MB 넘으면 JPG로 줄여 올림)</label>
+      <label><input type="checkbox" id="ckDoFee" checked> 렌탈료 — 렌탈사 쿠쿠(1009) 관리방법별 줄 추가 (이미 있는 관리방법은 건너뜀)</label>
+      <label><input type="checkbox" id="ckDoPromo" checked> 프로모션 → 추천문구 "6개월 렌탈료 반값(N월)" · 검색키워드 "N월 프로모션"</label>
+    </div>
+    <details>
+      <summary class="help">시리즈 이름 표 (모델 앞부분 = 이름)</summary>
+      <textarea id="ckSeries" rows="7"></textarea>
+      <div class="row"><button id="ckSeriesReset" class="sub">기본값으로</button><span class="muted">E01·F01 이름은 확인 후 고쳐 주세요</span></div>
+    </details>
+    <div class="row">
+      <button id="ckPrev" class="sub">1. 미리보기 (읽기만)</button>
+      <button id="ckTest">2. 1건만 시험 적용</button>
+      <button id="ckAll">3. 체크한 것 전체 적용</button>
+      <button id="ckStop" class="sub">중지</button>
+    </div>
+    <div id="ckPlan"></div>
+  </section>
+
+  <section id="spSec">
+    <h2>★ 스펙·필터 AI 일괄 채우기 (목록 체크)</h2>
+    <p class="help">관리자 <b>상품목록(goods.php)</b>에서 채울 상품을 <b>체크</b>해 두고 씁니다. 상품설명에 올라간 <b>상세 이미지</b>를 Gemini가 읽어 <b>스펙</b> 칸과 <b>필터(가전종합 1·2차)</b>를 고릅니다. 브랜드 필터는 렌탈사 브랜드, 월렌탈료 필터는 최저 렌탈료로 고릅니다. 아래 <b>⚙ 설정 (스펙 AI)</b>에 Gemini API 키가 있어야 합니다.</p>
+    <div class="opts">
+      <label><input type="checkbox" id="spDoSpec" checked> 스펙 — <input type="checkbox" id="spOver"> 이미 값이 있는 칸도 덮어쓰기 (끄면 빈 칸만)</label>
+      <label style="padding-left:18px"><input type="checkbox" id="spClear"> 기존 스펙 칸을 모두 비우고 새로 넣기 (잘못 들어간 값 바로잡기 · AI가 못 찾은 칸은 비움)</label>
+      <label><input type="checkbox" id="spDoFilter" checked> 필터 (가전종합 1차 · 2차) — <input type="checkbox" id="spKeepFilter" checked> 이미 있으면 그대로 두기</label>
+    </div>
+    <div class="row">
+      <button id="spPrev" class="sub">1. 미리보기 (AI 읽기)</button>
+      <button id="spTest">2. 1건만 시험 적용</button>
+      <button id="spAll">3. 체크한 것 전체 적용</button>
+      <button id="spStop" class="sub">중지</button>
+    </div>
+    <div id="spPlan"></div>
+  </section>
+
+  <section id="cmSec">
+    <h2>★ 체크한 상품 분류 바꾸기 (가전종합 구분1·2)</h2>
+    <p class="help">관리자 <b>상품목록(goods.php)</b>에서 바꿀 상품을 <b>체크</b>해 두고 씁니다. 분류(가전종합 구분1·2)만 바꿔 다시 저장하고, 이미지·상품설명·렌탈료는 그대로 둡니다. 예) 기타 &gt; 기타 로 들어간 전기자전거 → 생활가전 &gt; 레저/차량용품</p>
+    <div class="opts">
+      <label>구분1 <select id="cmC1"><option value="">[분류 읽기]를 먼저 누르세요</option></select></label>
+      <label>구분2 <select id="cmC2"></select></label>
+    </div>
+    <div class="row">
+      <button id="cmLoad" class="sub">분류 읽기</button>
+      <button id="cmPrev" class="sub">1. 체크한 상품 미리보기</button>
+      <button id="cmTest">2. 1건만 시험</button>
+      <button id="cmAll">3. 체크한 것 전체 바꾸기</button>
+      <button id="cmStop" class="sub">중지</button>
+    </div>
+    <div id="cmPlan"></div>
+  </section>
+
+  <section id="ceSec">
+    <h2>★ 엑셀로 분류 일괄 바꾸기 (모델명 → 구분1·2)</h2>
+    <p class="help">관리자 <b>상품목록(goods.php)</b> 탭에서 씁니다. 엑셀의 <b>모델명</b>으로 사이트 상품을 찾아, 같은 줄 <b>구분1·구분2</b>(이름, 예: 주방가전 / 냉장고)로 분류만 바꿔 저장합니다. 이미지·상품설명·렌탈료·진열상태는 그대로. 일괄 등록용 등록리스트 엑셀에 구분1·구분2 열을 채워 그대로 넣으면 됩니다. 한 모델로 상품이 여럿이면 모두 체크되니 미리보기에서 확인하세요.</p>
+    <div class="row">
+      <button id="ceXlPick" class="sub">엑셀 고르기</button>
+      <input type="file" id="ceXlFile" accept=".xlsx,.xls,.csv" hidden>
+      <span id="ceXlName" class="warn">엑셀을 고르지 않았습니다</span>
+    </div>
+    <div class="opts">
+      <label><input type="checkbox" id="ceHiddenOnly" checked> 진열상태 [숨김] 상품만 바꾸기 (같은 모델의 이미 판매 중인 상품은 건드리지 않음)</label>
+    </div>
+    <div class="row">
+      <button id="cePrev" class="sub">1. 미리보기</button>
+      <button id="ceTest">2. 1건만 시험</button>
+      <button id="ceAll">3. 체크한 것 전체 바꾸기</button>
+      <button id="ceStop" class="sub">중지</button>
+    </div>
+    <div id="cePlan"></div>
+  </section>
+
+  <section id="bulkSec">
+    <h2>★ 엑셀로 일괄 등록 (스마트렌탈 · 숨김)</h2>
+    <p class="help">관리자 <b>상품목록(goods.php)</b> 화면을 띄운 탭에서 씁니다. 엑셀의 모델마다 새 상품을 만들고 렌탈사 렌탈료까지 등록합니다.</p>
+    <div class="row">
+      <button id="bulkXlPick" class="sub">등록 리스트 엑셀</button>
+      <span id="bulkXlName" class="muted">없음</span>
+    </div>
+    <input type="file" id="bulkXlFile" accept=".xlsx,.xls,.xlsm,.csv" hidden>
+    <div class="row">
+      <button id="bulkDirPick" class="sub">이미지 폴더</button>
+      <span id="bulkDirName" class="muted">아직 고르지 않음</span>
+    </div>
+    <input type="file" id="bulkDirFile" webkitdirectory multiple hidden>
+    <p class="help">예) <b>D:\11월\이미지\20261118</b> — 그 안의 <b>모델명 폴더</b>에서 <b>대표썸네일_…_600.png</b>(없으면 대표썸네일_…)과 <b>상세페이지_…</b>를 씁니다.</p>
+    <div class="opts">
+      <label>렌탈사 코드 <input id="bulkRental" type="text" value="1020" style="width:90px"> <span class="muted">(1020 = 스마트렌탈 · 1029 = 이니렌탈 · 1011 = 현대유버스 · 1012 = 청호나이스 · 1002 = LG전자구독 · <b>LG헬로</b>처럼 이름을 써도 됨 → 미리보기 때 코드로 바꿈)</span></label>
+      <label>제휴카드 <select id="bulkCard"><option value="0">0원 (제휴카드 없음)</option><option value="site">렌탈사 기본값 (사이트에서 받음, 스마트렌탈 23,000원)</option><option value="1010">현대큐밍 제휴카드 (사이트에서 받음)</option><option value="1011">현대유버스 제휴카드 (사이트에서 받음 · 렌탈사 1011)</option><option value="1012">청호나이스 제휴카드 (사이트에서 받음 · 렌탈사 1012)</option><option value="1002">LG전자 제휴카드 (사이트에서 받음 · 렌탈사 1002)</option><option value="name:LG헬로비젼">LG헬로비젼 제휴카드 (사이트에서 받음 · 렌탈사 이름으로 찾음)</option><option value="name:경동나비엔|나비엔">경동나비엔 제휴카드 (사이트에서 받음 · 렌탈사 이름으로 찾음)</option><option value="fix:25000">이니렌탈 제휴카드 25,000원 (고정 · 렌탈사 1029)</option></select></label>
+      <label><input type="checkbox" id="bulkClean" checked> 상품명 정리: [현대큐밍] → 현대큐밍, 끝의 (모델명) 빼기</label>
+      <label><input type="checkbox" id="bulkKeyword"> 검색키워드에 모델명 넣기</label>
+      <label><input type="checkbox" id="bulkSwatch" checked> 색상 스와치 넣기 (대표썸네일 기준 · 색 이름은 상품명의 색 낱말, 예: 크림베이지:#babac4)</label>
+    </div>
+    <div class="row">
+      <button id="bulkPrev" class="sub">1. 미리보기 (읽기만)</button>
+      <button id="bulkTest">2. 1건만 시험 등록</button>
+      <button id="bulkAll">3. 체크한 것 전체 등록</button>
+      <button id="bulkStop" class="sub">중지</button>
+    </div>
+    <div id="bulkPlan"></div>
+    <p class="help">진열상태는 항상 <b>숨김</b>, 상태 승인. 같은 모델명이 이미 있으면 건너뜁니다. 분류는 상품명 안의 가전종합 구분2 이름(냉장고·김치냉장고·세탁기·에어컨·제습기·냉난방기…)으로 고릅니다. 필터·스펙은 넣지 않습니다 → 등록 뒤 위의 <b>★ 스펙·필터 AI 일괄 채우기</b>로 채우세요.</p>
+  </section>
+
+  <section>
+    <h2>0. 저장 폴더</h2>
+    <div class="row">
+      <span id="rootName" class="muted">아직 고르지 않음</span>
+      <button id="rootPick" class="sub">폴더 고르기</button>
+    </div>
+    <p class="help">예) <b>D:\11월\이미지</b> 를 고르면 그 안에 <b>오늘날짜\모델명\대표</b>, <b>\상세</b> 폴더를 만들어 저장합니다.</p>
+  </section>
+
+  <section>
+    <h2>1. 대표썸네일 기준 그리드</h2>
+    <div class="row">
+      <canvas id="gridView" width="150" height="150"></canvas>
+      <div class="col">
+        <div id="gridDrop" class="drop">기준 대표썸네일 1장을<br>여기에 끌어다 놓기<br><button id="gridPick" class="sub">파일 선택</button></div>
+        <input type="file" id="gridFile" accept="image/*" hidden>
+        <div class="nums">
+          왼 <input id="boxL" type="number"> 위 <input id="boxT" type="number"><br>
+          오 <input id="boxR" type="number"> 아 <input id="boxB" type="number">
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <label>맞춤 <select id="mode">
+        <option value="fit">가로·세로 모두 (선 안에)</option>
+        <option value="h">가로 기준 (위·아래 선)</option>
+        <option value="w">세로 기준 (좌·우 선)</option>
+        <option value="fill">전체 채우기</option>
+      </select></label>
+      <label>세로 <select id="valign">
+        <option value="middle">가운데</option>
+        <option value="bottom">아래 맞춤</option>
+        <option value="top">위 맞춤</option>
+      </select></label>
+    </div>
+    <p class="help">숫자는 600×600 기준입니다. 결과는 600×600 흰 배경 JPG.</p>
+  </section>
+
+  <section>
+    <h2>2. 제품 URL</h2>
+    <textarea id="urls" rows="3" placeholder="https://www.lge.co.kr/product/…  (여러 개면 한 줄에 하나씩)"></textarea>
+    <div class="row">
+      <button id="readBtn" class="sub">1. 미리보기 (읽기만)</button>
+      <button id="runBtn">2. 받아서 폴더에 저장</button>
+      <button id="stopBtn" class="sub" disabled>중지</button>
+    </div>
+    <div id="preview"></div>
+  </section>
+
+  <section>
+    <h2>3. 상세페이지 (LG 오픈마켓 콘텐츠 배포 게시판)</h2>
+    <p class="help">2번 [받아서 폴더에 저장] 때 함께 받습니다. 크롬에서 <a href="https://www.lge.co.kr/lgekor/lgeit/main.do" target="_blank">LG 게시판</a>에 먼저 로그인해 두세요.</p>
+    <div class="opts">
+      <label><input type="checkbox" id="optDetail" checked> 상세페이지 받기 (om_모델명_all.jpg → <b>상세</b>)</label>
+      <label><input type="checkbox" id="optPieces" checked> HTML 조각 이미지 (요약·사이즈·스펙 → <b>상세\조각</b>)</label>
+      <label><input type="checkbox" id="optCoupang"> 쿠팡용 상세 (→ <b>상세\쿠팡</b>)</label>
+      <label><input type="checkbox" id="optZip"> LG 썸네일 ZIP (→ <b>대표\LG썸네일</b>)</label>
+    </div>
+    <p class="help">게시판에 글이 없으면 받은 상세 이미지를 아래에 넣어 주세요 (마지막으로 저장한 모델의 <b>상세</b> 폴더에 저장).</p>
+    <div class="row"><button id="detailAgain" class="sub">마지막 모델 상세만 다시 받기</button></div>
+    <div id="detailDrop" class="drop">상세 이미지 여러 장을 끌어다 놓기<br><button id="detailPick" class="sub">파일 선택</button></div>
+    <input type="file" id="detailFile" accept="image/*" multiple hidden>
+  </section>
+
+  <section>
+    <h2>4. 렌탈료 엑셀</h2>
+    <div class="row">
+      <button id="xlPick" class="sub">엑셀 고르기</button>
+      <span id="xlName" class="muted">없음</span>
+    </div>
+    <input type="file" id="xlFile" accept=".xlsx,.xls,.xlsm,.csv" hidden>
+    <p class="help">엑셀 양식은 상관없습니다. <b>모델명</b>이 있는 줄 → <b>렌탈기간</b>(36·48·60·72 / 3년…) → <b>렌탈료</b> 순서로 찾습니다.</p>
+  </section>
+
+  <section>
+    <h2>5. 관리자 화면에 넣기</h2>
+    <div class="row">
+      <label>제품 폴더 <select id="prodSel"><option value="">— 먼저 2번에서 저장 —</option></select></label>
+      <button id="prodReload" class="sub">↻</button>
+    </div>
+    <div class="row">
+      <label>모델명 <input id="modelIn" type="text" style="width:130px"></label>
+      <button id="prepBtn">1. 미리보기</button>
+    </div>
+    <div id="prep"></div>
+    <div class="opts">
+      <label><input type="checkbox" id="pBasic" checked> 모델명 · 브랜드(LG전자)</label>
+      <label><input type="checkbox" id="pCats" checked> 분류 (가전종합 + 단독몰 LG전자)</label>
+      <label><input type="checkbox" id="pFilter" checked> 필터 (가전종합 · 단독몰 1·2차) — 월렌탈료 기준
+        <select id="feeBase"><option value="min">가장 싼 값</option><option value="36">36개월</option><option value="48">48개월</option><option value="60">60개월</option><option value="72">72개월</option></select></label>
+      <label><input type="checkbox" id="pImages" checked> 대표 썸네일 + 상세이미지 #1~#5 (대표 폴더 01~06)</label>
+      <label><input type="checkbox" id="pDesc" checked> 상품설명 (상세 폴더) — <input type="checkbox" id="descReplace" checked> 기존 내용 지우고</label>
+      <label><input type="checkbox" id="pSpec" checked> 스펙 — <input type="checkbox" id="specClear" checked> 기존 스펙 비우고</label>
+      <label><input type="checkbox" id="pRental" checked> 렌탈료 + 추가안내정보 (LG전자 양식)</label>
+      <label><input type="checkbox" id="pName"> 상품명도 넣기 (아래 칸)</label>
+      <input id="nameIn" type="text" style="width:100%" placeholder="상품명">
+    </div>
+    <div class="row">
+      <button id="fillBtn">2. 관리자 화면에 넣기</button>
+    </div>
+    <p class="help">저장은 하지 않습니다. 화면에서 확인한 뒤 렌탈사 <b>[등록]/[수정]</b> → <b>[저장 후 현재페이지]</b>를 직접 누르세요.</p>
+  </section>
+
+  <section>
+    <h2>⚙ 설정 (스펙 AI)</h2>
+    <div class="row">
+      <label><input type="checkbox" id="useAi"> Gemini로 스펙 다듬기</label>
+    </div>
+    <div class="row">
+      <input id="aiKey" type="password" placeholder="Gemini API 키" style="flex:1">
+      <input id="aiModel" type="text" placeholder="gemini-2.5-flash" style="width:120px">
+      <button id="aiSave" class="sub">저장</button>
+    </div>
+    <p class="help">LG 제품 페이지의 스펙표를 그대로 읽어 넣습니다(API 없이도 됨). 켜 두면 AI가 기능·기타 항목까지 TNC 양식으로 정리합니다. 키는 이 크롬에만 저장됩니다.</p>
+  </section>
+
+  <section>
+    <h2>로그</h2>
+    <div id="log"></div>
+  </section>
+
+  <script src="lib/xlsx.full.min.js"></script>
+  <script src="fit.js"></script>
+  <script src="excel.js"></script>
+  <script src="lg.js"></script>
+  <script src="lgeit.js"></script>
+  <script src="folder.js"></script>
+  <script src="panel.js"></script>
+  <script src="bulk.js"></script>
+  <script src="lgtv_reg.js"></script>
+  <script src="cuckoo_fill.js"></script>
+  <script src="spec_fill.js"></script>
+  <script src="cate_move.js"></script>
+  <script src="cate_excel.js"></script>
+  <script src="boram_img.js"></script>
+  <script src="boram.js"></script>
+</body>
+</html>

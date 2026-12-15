@@ -1,0 +1,70 @@
+*{box-sizing:border-box}
+body{margin:0;padding:10px 12px 40px;font:13px/1.5 "Malgun Gothic",sans-serif;color:#1d2b24;background:#f4f8f5}
+header h1{margin:0 0 8px;font-size:16px;color:#1e8449}
+header small{font-size:11px;color:#7a8a80;font-weight:normal}
+section{background:#fff;border:1px solid #d5e6da;border-radius:8px;padding:8px 10px;margin-bottom:10px}
+h2{margin:0 0 6px;font-size:13px;color:#145a32}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0}
+.col{display:flex;flex-direction:column;gap:4px;flex:1;min-width:120px}
+.help{margin:4px 0 0;font-size:11px;color:#667}
+.muted{color:#889}
+button{border:0;border-radius:5px;padding:5px 10px;background:#27ae60;color:#fff;font:bold 12px "Malgun Gothic",sans-serif;cursor:pointer}
+button.sub{background:#e8f3ec;color:#1e8449;border:1px solid #b9dcc6}
+button:disabled{opacity:.45;cursor:default}
+textarea{width:100%;font:12px monospace;border:1px solid #c6d9cc;border-radius:5px;padding:5px}
+select,input[type=number]{font-size:12px;border:1px solid #c6d9cc;border-radius:4px;padding:2px}
+input[type=number]{width:52px}
+.opts{display:flex;flex-direction:column;gap:2px;margin:4px 0;font-size:12px}
+.drop{border:2px dashed #b9dcc6;border-radius:6px;padding:8px;text-align:center;color:#667;font-size:12px}
+.drop.over{background:#e3f6ea;border-color:#27ae60}
+#gridView{border:1px solid #ddd;background:#fff;width:150px;height:150px}
+#preview .item{border-top:1px solid #e5eee8;padding:6px 0}
+#preview .item b{color:#145a32}
+#preview .thumbs{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+#preview .thumbs figure{margin:0;width:31%;font-size:10px;color:#667;text-align:center}
+#preview .thumbs canvas,#preview .thumbs img{width:100%;border:1px solid #ddd;background:#fff;display:block}
+input[type=text],input[type=password]{font-size:12px;border:1px solid #c6d9cc;border-radius:4px;padding:3px 5px}
+#bulkSec{border-color:#27ae60;box-shadow:0 0 0 1px #27ae60}
+#ckSec{border-color:#8e44ad;box-shadow:0 0 0 1px #8e44ad}
+#ckSec h2{color:#6c3483}
+#ckPlan table{width:100%;border-collapse:collapse;margin:4px 0;font-size:11px}
+#ckPlan td,#ckPlan th{border:1px solid #e3d8ea;padding:2px 4px;vertical-align:top}
+#ckPlan th{background:#f4ecf7;font-weight:normal;color:#6c3483;white-space:nowrap}
+#ckPlan .grp{margin:3px 0;font-size:12px}
+#ckPlan .warn{color:#c0661a}
+#ckPlan .ok{color:#1e8449;font-weight:bold}
+#ckPlan input[type=text]{font-size:11px;padding:1px 3px}
+#bulkPlan table{width:100%;border-collapse:collapse;margin:4px 0;font-size:11px}
+#bulkPlan td,#bulkPlan th{border:1px solid #dde8e0;padding:2px 4px;vertical-align:top}
+#bulkPlan th{background:#eef7f1;font-weight:normal;color:#145a32;white-space:nowrap}
+#bulkPlan .grp{margin:3px 0;font-size:12px}
+#bulkPlan .warn{color:#c0661a}
+#bulkPlan .ok{color:#1e8449;font-weight:bold}
+#prep table{width:100%;border-collapse:collapse;margin:4px 0;font-size:11px}
+#prep td,#prep th{border:1px solid #dde8e0;padding:2px 4px;vertical-align:middle}
+#prep th{background:#eef7f1;font-weight:normal;color:#145a32;white-space:nowrap}
+#prep td input[type=text]{width:100%;border:0;padding:1px 2px}
+#prep .grp{margin:3px 0;font-size:12px}
+#prep .warn{color:#c0661a}
+#log{max-height:260px;overflow:auto;font:11px/1.5 monospace;white-space:pre-wrap}
+#log .err{color:#c0392b}
+#log .ok{color:#1e8449}
+#tvSec{border-color:#a50034;box-shadow:0 0 0 1px #a50034}
+#tvSec h2{color:#a50034}
+#tvPlan table{width:100%;border-collapse:collapse;margin:4px 0;font-size:11px}
+#tvPlan td,#tvPlan th{border:1px solid #ecd6dd;padding:2px 4px;vertical-align:top}
+#tvPlan th{background:#fbeff3;font-weight:normal;color:#a50034;white-space:nowrap}
+#tvPlan .grp{margin:3px 0;font-size:12px}
+#tvPlan .warn{color:#c0661a}
+#tvPlan .ok{color:#1e8449;font-weight:bold}
+#tvPlan input[type=text]{font-size:11px;padding:1px 3px}
+#cmPlan table{width:100%;border-collapse:collapse;margin:4px 0;font-size:11px}
+#cmPlan td,#cmPlan th{border:1px solid #dde8e0;padding:2px 4px;vertical-align:top}
+#cmPlan th{background:#eef7f1;font-weight:normal;color:#145a32;white-space:nowrap}
+#cmPlan .warn{color:#c0661a}
+#cmPlan .ok{color:#1e8449;font-weight:bold}
+#cePlan table{width:100%;border-collapse:collapse;margin:4px 0;font-size:11px}
+#cePlan td,#cePlan th{border:1px solid #dde8e0;padding:2px 4px;vertical-align:top}
+#cePlan th{background:#eef7f1;font-weight:normal;color:#145a32;white-space:nowrap}
+#cePlan .warn{color:#c0661a}
+#cePlan .ok{color:#1e8449;font-weight:bold}

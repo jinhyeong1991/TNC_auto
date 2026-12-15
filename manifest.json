@@ -1,0 +1,100 @@
+{
+  "manifest_version": 3,
+  "name": "TNC 자동상품등록",
+  "version": "0.12.4",
+  "description": "제품 URL(LG전자)로 대표썸네일·상세페이지·스펙을 받아 폴더에 저장하고, 엑셀에서 모델명으로 렌탈료를 찾아 관리자 상품등록 화면(대표썸네일·상세·스펙·분류·필터·렌탈료)에 자동으로 넣습니다.",
+  "permissions": [
+    "storage",
+    "unlimitedStorage",
+    "sidePanel",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://www.lge.co.kr/*",
+    "https://static.lge.co.kr/*",
+    "http://open.lge.co.kr/*",
+    "https://devadmin.tncrental.co.kr/*",
+    "https://generativelanguage.googleapis.com/*",
+    "https://borampp.ubus.co.kr/*"
+  ],
+  "action": {
+    "default_title": "TNC 자동상품등록 열기"
+  },
+  "side_panel": {
+    "default_path": "panel.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://devadmin.tncrental.co.kr/admin/goods_input.php*"
+      ],
+      "js": [
+        "launcher.js",
+        "admin.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://devadmin.tncrental.co.kr/admin/goods.php*",
+        "https://devadmin.tncrental.co.kr/admin/goods_input.php*"
+      ],
+      "js": [
+        "bulk_admin.js",
+        "cuckoo_admin.js",
+        "lgtv_admin.js",
+        "boram_admin.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://devadmin.tncrental.co.kr/admin/goods.php*"
+      ],
+      "js": [
+        "launcher.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://devadmin.tncrental.co.kr/admin/goods_input.php*"
+      ],
+      "js": [
+        "bridge.js"
+      ],
+      "world": "MAIN",
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://devadmin.tncrental.co.kr/admin/goods_trash.php*"
+      ],
+      "js": [
+        "lib/xlsx.full.min.js",
+        "boram_restore.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "icons/fab.png",
+        "icons/boram_logo.png"
+      ],
+      "matches": [
+        "https://devadmin.tncrental.co.kr/*"
+      ]
+    }
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
